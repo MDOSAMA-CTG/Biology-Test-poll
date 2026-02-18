@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Medical Admission Exam 2025-26</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Roboto',sans-serif;background:#e0f7fa;}
+header{background:#00796b;color:white;text-align:center;padding:20px 0;font-size:28px;font-weight:bold;display:flex;align-items:center;justify-content:center;}
+header img{width:50px;margin-right:15px;}
+.main{display:flex;flex-wrap:wrap;max-width:1200px;margin:20px auto;}
+.sidebar{flex:1 1 220px;background:#004d40;color:white;padding:20px;border-radius:15px;margin-right:20px;}
+.sidebar h3{margin-top:0;text-align:center;}
+.progress-container{background:#b2dfdb;border-radius:10px;overflow:hidden;margin:20px 0;}
+.progress-bar{height:20px;width:0%;background:#00796b;text-align:center;color:white;font-weight:bold;}
+.quiz-box{flex:3 1 650px;background:#f9fbe7;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.2);position:relative;}
+#timer{font-size:20px;font-weight:bold;color:#00796b;margin-bottom:20px;text-align:right;}
+.question{background:#ffffff;margin-bottom:20px;padding:20px 20px 20px 70px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,0.1);position:relative;display:block;}
+.question::before{content:"";position:absolute;left:20px;top:20px;width:35px;height:35px;background-size:cover;animation:bounce 1.5s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.question[data-icon="dna"]::before{ background-image:url('https://cdn-icons-png.flaticon.com/32/2910/2910770.png'); }
+.question[data-icon="heart"]::before{ background-image:url('https://cdn-icons-png.flaticon.com/32/2910/2910771.png'); }
+.question[data-icon="pill"]::before{ background-image:url('https://cdn-icons-png.flaticon.com/32/2910/2910772.png'); }
+.question[data-icon="syringe"]::before{ background-image:url('https://cdn-icons-png.flaticon.com/32/2910/2910773.png'); }
+.question[data-icon="microscope"]::before{ background-image:url('https://cdn-icons-png.flaticon.com/32/2910/2910774.png'); }
+.option{display:block;padding:12px 15px;margin:8px 0;border:2px solid #b2dfdb;border-radius:10px;cursor:pointer;background:#e0f2f1;transition:0.2s;font-weight:500;}
+.option:hover{background:#b2dfdb;transform: scale(1.03);}
+.correct{background:#a5d6a7 !important;border-color:#388e3c !important;color:#1b5e20;font-weight:bold;animation: flashGreen 0.5s;}
+.wrong{background:#ef9a9a !important;border-color:#d32f2f !important;color:#b71c1c;font-weight:bold;animation: flashRed 0.5s;}
+@keyframes flashGreen{0% {background:#ffffff;}50% {background:#a5d6a7;}100% {background:#a5d6a7;}}
+@keyframes flashRed{0% {background:#ffffff;}50% {background:#ef9a9a;}100% {background:#ef9a9a;}}
+button{padding:12px 25px;font-size:16px;margin:10px 5px;cursor:pointer;border:none;border-radius:12px;background:#00796b;color:white;font-weight:bold;transition:0.3s;}
+button:hover{background:#004d40;}
+#resultBox{margin-top:20px;font-size:22px;font-weight:bold;text-align:center;padding:15px;border-radius:12px;background:#ffffff;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+footer{background:#004d40;color:white;padding:15px 0;text-align:center;margin-top:30px;font-size:16px;}
+.mute-btn{background:#ef6c00;}
+.mute-btn:hover{background:#e65100;}
+@media(max-width:900px){.main{flex-direction:column;}.sidebar{margin-right:0;margin-bottom:20px;}}
+</style>
+</head>
+<body>
+
+<header>
+<img src="https://cdn-icons-png.flaticon.com/128/2965/2965567.png" alt="Stethoscope">
+Medical Admission Exam 2025-26
+</header>
+
+<div class="main">
+<div class="sidebar">
+<h3>Exam Info</h3>
+<p>Time: <span id="timer">30:00</span></p>
+<div class="progress-container">
+<div class="progress-bar" id="progressBar">0%</div>
+</div>
+<p>Questions: 30</p>
+<button class="mute-btn" id="muteBtn">🔊 Mute</button>
+</div>
+
+<div class="quiz-box" id="quizContainer"></div>
+</div>
+
+<div style="text-align:center;">
+<button onclick="submitExam()">Submit Exam</button>
+<div id="resultBox"></div>
+</div>
+
+<footer>© 2026 Medical Admission Portal | All Rights Reserved</footer>
+
+<audio id="clickSound" src="click.mp3"></audio>
+
+<script>
+// Timer
+let totalTime = 30*60;
+let timerDisplay = document.getElementById('timer');
+let timerInterval = setInterval(()=>{
+    let min=Math.floor(totalTime/60);
+    let sec=totalTime%60;
+    timerDisplay.textContent=`${min.toString().padStart(2,'0')}:${sec.toString().padStart(2,'0')}`;
+    totalTime--;
+    if(totalTime<0){ clearInterval(timerInterval); submitExam(); }
+},1000);
+
+// Sound control
+let isMuted=false;
+const clickSound = document.getElementById('clickSound');
+document.getElementById('muteBtn').onclick=()=>{
+    isMuted=!isMuted;
+    document.getElementById('muteBtn').textContent=isMuted?"🔇 Unmute":"🔊 Mute";
+};
+
+// Questions array 30
+let score=0;
+const questions=[
+{q:"১) ভাইরাস জনিত হেপাটাইটিস যে অঙ্গে আক্রমণ করে?", options:["যকৃত","মস্তিষ্ক","হৃদপিণ্ড","বৃক্ক"], correct:0},
+{q:"২) দাঁতের যে অংশে রক্তনালী থাকে?", options:["পাল্প","এনামেল","ডেন্টিন","সিমেন্টাম"], correct:0},
+{q:"৩) মানব দেহের সবচেয়ে কঠিন আবরণ?", options:["দাঁতের এনামেল","পেরিকার্ডিয়াম","পেরিক্রেনিয়াম","পেরিওস্টিয়াম"], correct:0},
+{q:"৪) বহুজীবের ব্যাকটেরিয়া দ্বারা প্রস্তুত ভিটামিন?", options:["ভিটামিন-D","ভিটামিন-K","ভিটামিন-A","ভিটামিন-E"], correct:1},
+{q:"৫) রক্ত জমাট বাঁধতে সহায়ক আয়ন?", options:["Na+","K+","Ca++","Fe++"], correct:2},
+{q:"৬) স্বাদের সাথে সম্পর্কিত করোটিক স্নায়ু?", options:["হাইপোগ্লোসাল","ফেসিয়াল","ভেগাস","অপটিক"], correct:1},
+{q:"৭) দ্বিপার্শ্বিক প্রতিসাম্য দেখা যায়?", options:["Chordata","Arthropoda","Annelida","Mollusca"], correct:0},
+{q:"৮) Calcium ion কাজ?", options:["Na+","K+","Ca++","Fe++"], correct:2},
+{q:"৯) দাঁতের outer layer?", options:["Enamel","Pulp","Dentin","Cement"], correct:0},
+{q:"১০) Vitamin K তৈরি করে?", options:["Bacteria","Liver","Kidney","Heart"], correct:0},
+{q:"১১) MnO2 ব্যবহৃত হয়?", options:["H3PO4","Na2SO3","MnO2","KMnO4"], correct:2},
+{q:"১২) UV range?", options:["200-400nm","240-280nm","300-400nm","100-200nm"], correct:1},
+{q:"১৩) SiO2 হলো?", options:["Silica","Copper Oxide","Magnesium","Calcium"], correct:0},
+{q:"১৪) LPG example?", options:["Gas","Liquid","Petrol","Water"], correct:0},
+{q:"১৫) Stem cell এর উৎস?", options:["Yolk sac","Amnion","Chorion","Allantois"], correct:0},
+{q:"১৬) Human body toughest layer?", options:["Enamel","Periosteum","Pericardium","Pericranium"], correct:0},
+{q:"১৭) ব্যাকটেরিয়া তৈরি করে?", options:["Vit-D","Vit-K","Vit-A","Vit-E"], correct:1},
+{q:"১৮) দ্বিপার্শ্বিক প্রাণী?", options:["Chordata","Mollusca","Annelida","Arthropoda"], correct:0},
+{q:"১৯) ভাইরাস আক্রান্ত করে?", options:["Liver","Brain","Heart","Kidney"], correct:0},
+{q:"২০) রক্ত জমাট বাঁধতে সহায়ক আয়ন?", options:["Na+","K+","Ca++","Fe++"], correct:2},
+{q:"২১) সবচেয়ে শক্ত অংশ?", options:["Enamel","Bone","Skin","Muscle"], correct:0},
+{q:"২২) রক্ত জমাট?", options:["Na+","K+","Ca++","Fe++"], correct:2},
+{q:"২৩) ব্যাকটেরিয়া তৈরি করে?", options:["Vit-D","Vit-K","Vit-A","Vit-E"], correct:1},
+{q:"২৪) দ্বিপার্শ্বিক প্রাণী?", options:["Chordata","Mollusca","Annelida","Arthropoda"], correct:0},
+{q:"২৫) UV light ব্যবহৃত হয়?", options:["230-265nm","230-380nm","240-280nm","200-400nm"], correct:2},
+{q:"২৬) LPG হলো?", options:["BaCl2","Lindane","LPG","NH3"], correct:2},
+{q:"২৭) SiO2 পাওয়া যায়?", options:["SiO2","CuO","MgO","CaO"], correct:0},
+{q:"২৮) দাঁতের outer layer?", options:["Enamel","Pulp","Dentin","Cement"], correct:0},
+{q:"২৯) Vitamin K তৈরি?", options:["Bacteria","Liver","Kidney","Heart"], correct:0},
+{q:"৩০) Hepatitis আক্রান্ত করে?", options:["Liver","Brain","Heart","Kidney"], correct:0}
+];
+
+const iconMapping=["dna","heart","pill","syringe","microscope"];
+const container=document.getElementById('quizContainer');
+
+// Generate questions
+questions.forEach((q,index)=>{
+    let div=document.createElement('div');
+    div.classList.add('question');
+    div.setAttribute('data-icon',iconMapping[index%iconMapping.length]);
+    div.innerHTML=`<p><b>${q.q}</b></p>`;
+    q.options.forEach((opt,i)=>{
+        let option=document.createElement('div');
+        option.classList.add('option');
+        option.innerHTML=opt;
+        option.onclick=function(){
+            if(div.classList.contains('answered')) return;
+            div.classList.add('answered');
+            if(!isMuted) clickSound.play();
+            if(i===q.correct) option.classList.add('correct'); else option.classList.add('wrong');
+            if(i===q.correct) score++;
+            Array.from(div.getElementsByClassName('option')).forEach(o=>o.style.pointerEvents='none');
+            updateProgress();
+        };
+        div.appendChild(option);
+    });
+    container.appendChild(div);
+});
+
+function updateProgress(){
+    let progress=Math.floor((document.querySelectorAll('.question.answered').length/questions.length)*100);
+    document.getElementById('progressBar').style.width=progress+'%';
+    document.getElementById('progressBar').textContent=progress+'%';
+}
+
+function submitExam(){
+    clearInterval(timerInterval);
+    let percentage=(score/questions.length)*100;
+    let resultText="Total Score: "+score+" / "+questions.length+"<br>";
+    resultText+="Percentage: "+percentage.toFixed(2)+"%<br>";
+    resultText+=percentage>=50?"Result: ✅ PASS":"Result: ❌ FAIL";
+    document.getElementById('resultBox').innerHTML=resultText;
+    document.querySelector('button').disabled=true;
+}
+</script>
+</body>
+</html>
