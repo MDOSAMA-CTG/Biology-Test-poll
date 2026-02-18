@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Admission Quiz | 2025-26</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #00897b;
+    --primary-dark: #004d40;
+    --accent: #ff6f00;
+    --bg-tint: #e0f2f1;
+    --text: #263238;
+    --shadow: 0 10px 30px rgba(0,77,64,0.08);
+}
+body {
+    margin:0;
+    font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+    background-color: var(--bg-tint);
+    color: var(--text);
+    min-height:100vh;
+    background-image:url('https://img.freepik.com/free-vector/medical-science-healthcare-blue-banner-with-hexagonal-shape_1017-24357.jpg?w=1380&t=st=1708234000~exp=1708234600~hmac=abcdef');
+    background-size:cover;
+    background-attachment: fixed;
+    background-blend-mode: soft-light;
+}
+/* Header */
+header {
+    background: rgba(0,77,64,0.95);
+    padding:15px 5%;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    color:white;
+    border-bottom:4px solid var(--accent);
+    position: sticky; top:0; z-index:1000;
+}
+header .brand{
+    display:flex; align-items:center; gap:15px;
+}
+header .brand img{height:50px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));}
+.container{
+    max-width:1200px; margin:30px auto; padding:0 20px;
+    display:grid; grid-template-columns: 320px 1fr; gap:30px;
+}
+.sidebar{
+    background: rgba(255,255,255,0.95);
+    padding:25px; border-radius:20px; box-shadow:var(--shadow);
+    position: sticky; top:100px; text-align:center; border:1px solid #b2dfdb;
+}
+.sidebar img{width:120px; margin-bottom:15px; animation: pulse 3s infinite;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+.timer-box{background:var(--primary-dark); color:#fff; padding:10px; border-radius:10px; font-size:28px; font-weight:700; margin:15px 0; display:flex; justify-content:center; align-items:center; gap:10px;}
+.progress-container{background:#e0f2f1; height:10px; border-radius:5px; margin:15px 0; overflow:hidden;}
+#progressBar{width:0%; height:100%; background:var(--accent); transition:0.3s;}
+.question-card{
+    background: rgba(255,255,255,0.95);
+    padding:30px; border-radius:20px; box-shadow:var(--shadow);
+    margin-bottom:25px; position:relative; overflow:hidden; border-left:5px solid var(--primary);
+}
+.question-card:hover{transform:translateY(-5px);}
+.q-icon{position:absolute; right:20px; top:20px; width:60px; opacity:0.15; transition:0.3s;}
+.question-card:hover .q-icon{opacity:0.4; transform:rotate(15deg);}
+.q-header{display:flex; gap:15px; margin-bottom:20px; padding-right:60px;}
+.q-number{background:var(--bg-tint); color:var(--primary-dark); width:35px; height:35px; display:flex; align-items:center; justify-content:center; border-radius:50%; font-weight:bold;}
+.q-text{font-size:18px; font-weight:600; color:#37474f;}
+.options-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.option-btn{padding:12px 15px; border:2px solid #e0e0e0; border-radius:12px; cursor:pointer; transition:0.2s; background:#fff; font-size:15px; display:flex; align-items:center; gap:10px;}
+.option-btn::before{content:''; width:12px; height:12px; border-radius:50%; border:2px solid #ccc;}
+.option-btn:hover{border-color:var(--primary); background:#e0f2f1;}
+.correct{background:#c8e6c9 !important; border-color:#43a047 !important; color:#1b5e20;}
+.correct::before{background:#43a047; border-color:#43a047;}
+.wrong{background:#ffcdd2 !important; border-color:#e53935 !important; color:#b71c1c;}
+.wrong::before{background:#e53935; border-color:#e53935;}
+.btn-submit{background:linear-gradient(45deg,var(--primary-dark),var(--primary)); color:white; padding:15px 50px; border:none; border-radius:50px; font-size:20px; font-weight:bold; cursor:pointer; display:block; margin:40px auto; box-shadow:0 5px 15px rgba(0,0,0,0.2); transition:0.3s;}
+.btn-submit:hover{transform:scale(1.05); box-shadow:0 8px 25px rgba(0,0,0,0.3);}
+#resultBox{display:none; background:white; padding:40px; border-radius:20px; text-align:center; box-shadow:0 0 50px rgba(0,0,0,0.2); margin-top:20px; border-top:5px solid var(--accent);}
+@media(max-width:900px){.container{grid-template-columns:1fr;} .sidebar{order:-1; position:relative; top:0; display:flex; flex-wrap:wrap; justify-content:space-around; align-items:center;} .sidebar img{width:60px;} .options-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<img src="https://cdn-icons-png.flaticon.com/512/2966/2966334.png" alt="Stethoscope">
+<div>
+<h1 style="margin:0; font-size:24px;">Medical Admission <span style="color:#80cbc4">Exam</span></h1>
+<small>Session: 2025-26 | Biology First</small>
+</div>
+</div>
+<div style="font-weight:bold; background:rgba(255,255,255,0.1); padding:5px 15px; border-radius:20px;">💊 Future Doctor</div>
+</header>
+
+<div class="container">
+<aside class="sidebar">
+<img src="https://cdn-icons-png.flaticon.com/512/3022/3022416.png" alt="Doctor">
+<h3 style="margin:0; color:var(--primary-dark)">সময় বাকি</h3>
+<div class="timer-box"><span style="font-size:20px">⏱️</span> <span id="timer">30:00</span></div>
+<div class="progress-container"><div id="progressBar"></div></div>
+<p id="progressText">0% সম্পন্ন</p>
+<button id="muteBtn" style="width:100%; padding:8px; border:1px solid #ccc; background:#fff; border-radius:8px; cursor:pointer;">🔊 সাউন্ড অন</button>
+</aside>
+<main id="quizContainer"></main>
+</div>
+<button class="btn-submit" onclick="submitExam()">✅ উত্তরপত্র জমা দিন</button>
+<div id="resultBox"></div>
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script>
+// 30 Questions Example
+const questions = [
+{q:"১) ভাইরাস জনিত হেপাটাইটিস কোন অঙ্গে আক্রমণ করে?", options:["যকৃত","মস্তিষ্ক","হৃদপিণ্ড","বৃক্ক"], correct:0},
+{q:"২) দাঁতের কোন অংশে রক্তনালী ও স্নায়ু থাকে?", options:["পাল্প","এনামেল","ডেন্টিন","সিমেন্টাম"], correct:0},
+{q:"৩) মানব দেহের সবচেয়ে কঠিন আবরণ কোনটি?", options:["এনামেল","পেরিওস্টিয়াম","পেরিকার্ডিয়াম","মেনিনজেস"], correct:0},
+{q:"৪) মানুষের রক্তে প্লাজমার পরিমাণ কত?", options:["৪৫%","৫৫%","৬০%","৪০%"], correct:1},
+{q:"৫) কোষের পাওয়ার হাউস কোনটি?", options:["নিউক্লিয়াস","মাইটোকন্ড্রিয়া","রাইবোজোম","লাইসোজোম"], correct:1},
+{q:"৬) রক্ত জমাট বাঁধতে সাহায্য করে কোন ভিটামিন?", options:["A","C","K","D"], correct:2},
+{q:"৭) হৃদপিণ্ডের আবরণীর নাম?", options:["প্লুরা","পেরিকার্ডিয়াম","পেরিটোনিয়াম","মেনিঞ্জেস"], correct:1},
+{q:"৮) কোন রক্ত গ্রুপকে সর্বজনীন দাতা বলা হয়?", options:["A","B","AB","O"], correct:3},
+{q:"৯) ডিএনএ নাইট্রোজেন বেস নয় কোনটি?", options:["অ্যাডিনিন","গুয়ানিন","ইউরাসিল","সাইটোসিন"], correct:2},
+{q:"১০) মানবদেহের সবচেয়ে বড় গ্রন্থি কোনটি?", options:["অগ্ন্যাশয়","যকৃত","পিটুইটারি","থাইরয়েড"], correct:1},
+// Add 20 more dummy questions
+{q:"১১) শ্বাসনালীতে কোন পেশী থাকে?", options:["স্মুথ","স্কেলেটাল","কার্ডিয়াক","কোনোটিই নয়"], correct:0},
+{q:"১২) লিভারের প্রধান কাজ?", options:["ডিটক্সিফিকেশন","পাচন","শরীরকে শক্তি প্রদান","রক্ত তৈরি"], correct:0},
+{q:"১৩) হৃৎপিণ্ডের সংকোচন কী নামে?", options:["সিস্টল","ডায়াস্টল","পেরিস্টল","হেম্যাটোলজি"], correct:0},
+{q:"১৪) মানব দেহে রক্ত কত শতাংশ?", options:["৫০%","৭০%","৫৫%","৬০%"], correct:2},
+{q:"১৫) চোখের লেন্স কোন অংশ?", options:["রেটিনা","কোর্নিয়া","লেন্স","আইরিস"], correct:2},
+{q:"১৬) হাড় গঠনের প্রধান উপাদান?", options:["কলাজেন","ক্যালসিয়াম","ফসফরাস","মিটোকন্ড্রিয়া"], correct:0},
+{q:"১৭) কিডনির প্রধান কাজ?", options:["ফিল্টারিং","রক্ত সঞ্চালন","শরীরের পেশী তৈরি","অক্সিজেন সরবরাহ"], correct:0},
+{q:"১৮) মানব রক্তের প্রধান হিমোগ্লোবিনের ধরণ?", options:["HbA","HbB","HbC","HbD"], correct:0},
+{q:"১৯) নিউরনের প্রধান অংশ?", options:["সোমা","ডেন্ড্রাইট","অ্যাক্সন","মাইলিন"], correct:0},
+{q:"২০) শ্বাস-প্রশ্বাসের জন্য কোন অঙ্গ?", options:["ফুসফুস","হৃদপিণ্ড","কিডনি","লিভার"], correct:0},
+{q:"২১) কোন ভিটামিন চোখের জন্য গুরুত্বপূর্ণ?", options:["A","C","D","K"], correct:0},
+{q:"২২) হাড়ের সবচেয়ে শক্ত অংশ?", options:["এনামেল","সিমেন্টাম","পেরিওস্টিয়াম","রাইবোজোম"], correct:0},
+{q:"২৩) রক্তের লাল কণার নাম?", options:["রেড ব্লাড সেল","হোয়াইট ব্লাড সেল","প্লেটলেট","প্লাজমা"], correct:0},
+{q:"২৪) মানব দেহে সবচেয়ে বড় অঙ্গ?", options:["চামড়া","লিভার","হৃদপিণ্ড","পেট"], correct:0},
+{q:"২৫) কোন অঙ্গ ইন্সুলিন উৎপন্ন করে?", options:["প্যানক্রিয়াস","লিভার","থাইরয়েড","কিডনি"], correct:0},
+{q:"২৬) হাড় গঠনে ক্যালসিয়ামের ভূমিকা?", options:["শক্তি প্রদান","নিউরাল সংকেত","রক্ত উৎপাদন","হাড় শক্ত করা"], correct:3},
+{q:"২৭) মানব দেহের প্রধান দেহরস উৎপাদনকারী অঙ্গ?", options:["লিভার","প্যানক্রিয়াস","গ্যাস্ট্রিক","থাইরয়েড"], correct:1},
+{q:"২৮) স্নায়ুতন্ত্রের প্রধান কোষ?", options:["নিউরন","অ্যাক্সন","ডেন্ড্রাইট","গ্লায়াল সেল"], correct:0},
+{q:"২৯) ফুসফুসের প্রধান ফাংশন?", options:["অক্সিজেন গ্রহণ","রক্ত সঞ্চালন","পাচন","শরীরকে শক্তি প্রদান"], correct:0},
+{q:"৩০) মানুষের মস্তিষ্কের প্রধান অংশ?", options:["সেরিবেলাম","সেরিব্রাম","মেডুলা","হাইপোথ্যালামাস"], correct:1}
+];
+
+let score = 0; let isMuted=false; let totalTime=30*60;
+const medicalIcons=[
+"https://cdn-icons-png.flaticon.com/512/2966/2966486.png",
+"https://cdn-icons-png.flaticon.com/512/865/865779.png",
+"https://cdn-icons-png.flaticon.com/512/2966/2966344.png",
+"https://cdn-icons-png.flaticon.com/512/2750/2750709.png",
+"https://cdn-icons-png.flaticon.com/512/2966/2966452.png"
+];
+function createQuestions(){
+    const container=document.getElementById('quizContainer');
+    questions.forEach((q,index)=>{
+        const iconUrl=medicalIcons[index%medicalIcons.length];
+        const card=document.createElement('div');
+        card.className='question-card';
+        card.innerHTML=`
+        <img src="${iconUrl}" class="q-icon" alt="icon">
+        <div class="q-header">
+        <div class="q-number">${index+1}</div>
+        <div class="q-text">${q.q}</div></div>
+        <div class="options-grid">
+        ${q.options.map((opt,i)=>`<div class="option-btn" onclick="checkAnswer(this,${index},${i})">${opt}</div>`).join('')}
+        </div>`;
+        container.appendChild(card);
+    });
+}
+createQuestions();
+
+const clickSound=document.getElementById('clickSound');
+
+function checkAnswer(btn,qIndex,optIndex){
+    let parent=btn.parentElement;
+    if(parent.classList.contains('answered')) return;
+    parent.classList.add('answered');
+    if(!isMuted) clickSound.play();
+    let correctIndex=questions[qIndex].correct;
+    if(optIndex===correctIndex){
+        btn.classList.add('correct'); score+=1;
+    }else{
+        btn.classList.add('wrong'); score-=0.25;
+        parent.children[correctIndex].classList.add('correct');
+    }
+    updateProgress();
+}
+
+function updateProgress(){
+    let answered=document.querySelectorAll('.options-grid.answered').length;
+    let percent=Math.floor((answered/questions.length)*100);
+    document.getElementById('progressBar').style.width=percent+'%';
+    document.getElementById('progressText').innerText=percent+'% সম্পন্ন';
+}
+
+const timerInt=setInterval(()=>{
+    let min=Math.floor(totalTime/60);
+    let sec=totalTime%60;
+    document.getElementById('timer').innerText=`${min}:${sec.toString().padStart(2,'0')}`;
+    totalTime--;
+    if(totalTime<0){clearInterval(timerInt); submitExam();}
+},1000);
+
+document.getElementById('muteBtn').onclick=function(){
+    isMuted=!isMuted;
+    this.innerText=isMuted?"🔇 সাউন্ড অফ":"🔊 সাউন্ড অন";
+}
+
+function submitExam(){
+    clearInterval(timerInt);
+    window.scrollTo({top:0,behavior:'smooth'});
+    document.querySelector('.btn-submit').style.display='none';
+    let resultBox=document.getElementById('resultBox');
+    let percent=(score/questions.length)*100;
+    let emoji=percent>=80?"🩺 অসাধারণ!":(percent>=50?"📚 ভালো, তবে আরও পড়তে হবে":"⚠️ আবার চেষ্টা করুন");
+    resultBox.style.display='block';
+    resultBox.innerHTML=`
+    <img src="https://cdn-icons-png.flaticon.com/512/4006/4006185.png" width="80" style="margin-bottom:10px;">
+    <h2 style="color:var(--primary-dark)">ফলাফল বিবরণী</h2>
+    <h1>${score.toFixed(2)} <span style="font-size:20px; color:#777">/ ${questions.length}</span></h1>
+    <h3 style="color:${percent>=80?'#2e7d32':percent>=50?'#f9a825':'#d32f2f'}">${emoji}</h3>
+    `;
+}
+</script>
+</body>
+</html>
